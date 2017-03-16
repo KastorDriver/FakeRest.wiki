@@ -1,5 +1,6 @@
 * [Introduction](#introduction)
 * [Routes config](#routes-config)
+* [Supported HTTP methods](#supported-http-methods)
 
 ### Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -56,3 +57,13 @@ answer:
 ```
 
 If you want to keep each route configuration in different files it also is possible. Just create `"routes"` directory near `fakerest.jar` and put there as much `*.yml` files with route configurations as you want.
+
+### Supported HTTP methods
+You can fake not only GET HTTP methods. Among the supported methods are:
+* GET
+* POST
+* PUT
+* PATCH
+* HEAD
+* TRACE
+* OPTIONS
