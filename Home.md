@@ -21,12 +21,26 @@ $ curl -X GET 'http://localhost:4567/simple-path'
 Hello world!
 ```
 
+If your response is bigger than one string you can specify that using `">"` symbol
+```
+method: get
+url: /another-path
+answer:
+  body: > 
+          Another response
+          with many
+          lines
+```
+```
+$ curl -X GET 'http://localhost:4567/another-path'
+Another response with many lines
+```
 As you might have noticed there was used 4567 port. It is default port. You can change it by creating `config.properties` file near `fakerest.jar` and specifying there port that you want. For example:
 ```
 port=8080
 ```
 
-You can describe more than one route, just headline each of your route configurations in `routes.yml` by three dashes, for example
+You can describe more than one route, just headline each your route configurations in `routes.yml` by three dashes, for example
 ```
 ---
 method: get
@@ -40,3 +54,5 @@ url: /another-path
 answer:
   body: Another response
 ```
+
+If you want to keep each route configuration in different files it also is possible. Just create `"routes"` directory near `fakerest.jar` and put there as much `*.yml` files with route configurations as you want.
