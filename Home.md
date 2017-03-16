@@ -25,3 +25,18 @@ As you might have noticed there was used 4567 port. It is default port. You can 
 ```
 port=8080
 ```
+
+You can describe more than one route, just headline each of your route configurations in `routes.yml` by three dashes, for example
+```
+---
+method: get
+url: /simple-path
+answer:
+  body: Hello world!
+
+---  
+method: get
+url: /another-path
+answer:
+  body: Another response
+```
