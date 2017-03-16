@@ -1,10 +1,23 @@
-* [Introdaction](#introdaction)
+* [Introduction](#introduction)
 * [Routes config](#routes-config)
 
-### Introdaction
+### Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
 
 FakeRest it is a simple java program latest version of which you can [download by this link](https://sourceforge.net/projects/fakerest/files/latest/download?source=navbar). Requirement for running it is you have to have Java 8 on your computer. It is very easy to start that, just type in your console `java -jar fakerest.jar`. But first of all you should describe a request that you want to fake.
 
 ### Routes config
-Let's call HTTP method which we want to fake like a "route".
+Let's call HTTP method which we want to fake like a "route". First, we should describe our route and we will use YAML language for that. Just create `routes.yml` file near to `fakerest.jar` and type there next configuration
+```
+method: get
+url: /simple-path
+answer:
+  body: Hello world!
+```
+
+After that rerun fakerest.jar and check your route
+```
+$ curl -X GET 'http://localhost:4567/simple-path'
+Hello world!
+```
+
