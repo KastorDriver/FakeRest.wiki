@@ -4,6 +4,7 @@
 * [Route answer customization](#route-answer-customization)
   * [HTTP code](#http-code)
   * [Headers](#headers)
+  * [Cookies](#cookies)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -106,5 +107,33 @@ $ curl -X GET -I 'http://localhost:4567/simple-path'
 . . .
 Another-Http-Header: someHeaderValue
 Content-Type: text/plain
+. . .
+```
+
+### Cookies
+You can return cookies together with response. Please, note that each cookie definition you have to headline like `!cookie`. Cookie definition has five possible parameters, but only `name` parameter is mandatory.
+```
+method: get
+url: /simple-path
+answer:
+  status: 200
+  body: Hello world!
+  cookies:
+    - !cookie
+      name: newCookie1
+      value: value1
+      path: somePath
+      maxAge: 1024
+      secure: true
+    - !cookie
+      name: anotherCookie
+      value: anotherValue
+```
+```
+$ curl -X GET -I 'http://localhost:4567/simple-path'
+. . .
+Set-Cookie: newCookie1=value1;Path=somePath;Expires=Fri, 17-Mar-2017 21:03:59 GMT;Secure
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: anotherCookie=anotherValue
 . . .
 ```
