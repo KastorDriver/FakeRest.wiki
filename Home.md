@@ -2,7 +2,8 @@
 * [Routes config](#routes-config)
 * [Supported HTTP methods](#supported-http-methods)
 * [Route answer customization](#route-answer-customization)
-  * [HTTP code](#http-code) 
+  * [HTTP code](#http-code)
+  * [Headers](#headers)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -85,5 +86,25 @@ answer:
 ```
 $ curl -X GET -I 'http://localhost:4567/simple-path'
 HTTP/1.1 201 Created
+. . .
+```
+
+### Headers
+If you want to specify some special returning headers, you can do that. Of course you can note more than one header for route answer.
+```
+method: get
+url: /simple-path
+answer:
+  status: 200
+  body: Hello world!
+  headers:
+    Content-Type: text/plain
+    Another-Http-Header: someHeaderValue
+```
+```
+$ curl -X GET -I 'http://localhost:4567/simple-path'
+. . .
+Another-Http-Header: someHeaderValue
+Content-Type: text/plain
 . . .
 ```
