@@ -5,6 +5,7 @@
   * [HTTP code](#http-code)
   * [Headers](#headers)
   * [Cookies](#cookies)
+  * [Removing cookies](#removing-cookies)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -135,5 +136,23 @@ $ curl -X GET -I 'http://localhost:4567/simple-path'
 Set-Cookie: newCookie1=value1;Path=somePath;Expires=Fri, 17-Mar-2017 21:03:59 GMT;Secure
 Expires: Thu, 01 Jan 1970 00:00:00 GMT
 Set-Cookie: anotherCookie=anotherValue
+. . .
+```
+
+### Removing cookies
+As well as the addition of cookies is available also there is a possibility to their removal
+```
+method: get
+url: /simple-path
+answer:
+  status: 200
+  body: Hello world!
+  removeCookies: [newCookie1, anotherCookie]
+```
+```
+$ curl -X GET -I 'http://localhost:4567/simple-path'
+. . .
+Set-Cookie: newCookie1="";Version=1;Expires=Thu, 01-Jan-1970 00:00:00 GMT;Max-Age=0
+Set-Cookie: anotherCookie="";Version=1;Expires=Thu, 01-Jan-1970 00:00:00 GMT;Max-Age=0
 . . .
 ```
