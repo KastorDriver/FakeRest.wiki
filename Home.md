@@ -1,6 +1,8 @@
 * [Introduction](#introduction)
 * [Routes config](#routes-config)
 * [Supported HTTP methods](#supported-http-methods)
+* [Route answer customization](#route-answer-customization)
+  * [HTTP code](#http-code) 
 
 ### Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -67,3 +69,8 @@ You can fake not only get HTTP methods. Among the supported methods are:
 * head
 * trace
 * options
+
+### Route answer customization
+FakeRest allow you make more complexity responses than we saw above. 
+
+**HTTP code**
