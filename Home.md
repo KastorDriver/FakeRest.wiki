@@ -59,11 +59,11 @@ answer:
 If you want to keep each route configuration in different files it also is possible. Just create `"routes"` directory near `fakerest.jar` and put there as much `*.yml` files with route configurations as you want.
 
 ### Supported HTTP methods
-You can fake not only GET HTTP methods. Among the supported methods are:
-* GET
-* POST
-* PUT
-* PATCH
-* HEAD
-* TRACE
-* OPTIONS
+You can fake not only get HTTP methods. Among the supported methods are:
+* get
+* post
+* put
+* patch
+* head
+* trace
+* options
