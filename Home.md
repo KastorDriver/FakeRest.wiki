@@ -4,12 +4,12 @@
 * [Route answer customization](#route-answer-customization)
   * [HTTP code](#http-code) 
 
-### Introduction
+## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
 
 FakeRest it is a simple java program latest version of which you can [download by this link](https://sourceforge.net/projects/fakerest/files/latest/download?source=navbar). Requirement for running it is you have to have Java 8 on your computer. It is very easy to start that, just type in your console `java -jar fakerest.jar`. But first of all you should describe a request that you want to fake.
 
-### Routes config
+## Routes config
 Let's call HTTP method which we want to fake like a "route". First, we should describe our route and we will use YAML language for that. Just create `routes.yml` file near `fakerest.jar` and type there next configuration
 ```
 method: get
@@ -60,7 +60,7 @@ answer:
 
 If you want to keep each route configuration in different files it also is possible. Just create `"routes"` directory near `fakerest.jar` and put there as much `*.yml` files with route configurations as you want.
 
-### Supported HTTP methods
+## Supported HTTP methods
 You can fake not only get HTTP methods. Among the supported methods are:
 * get
 * post
@@ -70,7 +70,20 @@ You can fake not only get HTTP methods. Among the supported methods are:
 * trace
 * options
 
-### Route answer customization
-FakeRest allow you make more complexity responses than we saw above. 
+## Route answer customization
+FakeRest allow you make more complexity responses than we saw above. Further we will see different possibilities for answer. All of them you can combine and use together.
 
-**HTTP code**
+### HTTP code
+By default all routes response 200 for HTTP code, but you can specify it.
+```
+method: get
+url: /simple-path
+answer:
+  status: 201
+  body: Hello world!
+```
+```
+$ curl -X GET -I 'http://localhost:4567/simple-path'
+HTTP/1.1 201 Created
+. . .
+```
