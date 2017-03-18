@@ -12,7 +12,7 @@
   * [@header](#header)
   * [@cookie](#cookie)
   * [@queryParam](#queryparam)
-  * [@pathParam](#pathParam)
+  * [@pathParam](#pathparam)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -310,3 +310,24 @@ Greetings, my lord
 
 ### @pathParam
 The same way as processing query params you is able to process path params
+```
+method: get
+url: /simple-path/:user/:password
+answer:
+  status: 403
+  body: >
+          Go away!
+conditions:
+  - !condition
+    condition: @pathParam(user) == "Admin" && @pathParam(password) == "superpassword"
+    answer:
+      status: 200
+      body: >
+              Greetings, my lord
+```
+```
+$ curl -X GET -i "http://localhost:4567/simple-path/Admin/superpassword"
+HTTP/1.1 200 OK
+. . .
+Greetings, my lord
+```
