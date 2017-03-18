@@ -34,7 +34,7 @@ $ curl -X GET 'http://localhost:4567/simple-path'
 Hello world!
 ```
 
-If your response is bigger than one string you can specify that using `">"` symbol. Also you should use > symbol for answer that have some symbols that can brake yaml configuration (e.g. `:, {, }, [, ], ,, &, *, #, ?, |, -, <, >, =, !, %, @, ``)
+If your response is bigger than one string you can specify that using `">"` symbol. Also you should use > symbol for answer that have some symbols that can brake yaml configuration (e.g. `:, {, }, [, ], ,, &, *, #, ?, |, -, <, >, =, !, %, @`)
 ```
 method: get
 url: /another-path
