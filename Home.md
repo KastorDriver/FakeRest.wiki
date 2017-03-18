@@ -8,6 +8,7 @@
   * [Removing cookies](#removing-cookies)
 * [Conditions](#conditions)
   * [@contentLength](#contentlength)
+  * [@ip](#ip)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -182,7 +183,6 @@ Example when condition was not worked
 $ curl -X POST -i "http://localhost:4567/simple-path" -d '123'
 HTTP/1.1 200 OK
 . . .
-
 default answer
 ```
 Other example where we have fulfilled condition
@@ -190,6 +190,32 @@ Other example where we have fulfilled condition
 $ curl -X POST -i "http://localhost:4567/simple-path" -d 'there are more than 10 bytes'
 HTTP/1.1 202 Accepted
 . . .
-
 condition answer
+```
+
+### @ip
+You can provide different responses for different hosts distinguish them by ip.
+```
+method: get
+url: /simple-path
+answer:
+  status: 200
+  body: answer for all other hosts
+conditions:
+  - !condition
+    condition: @ip == '0:0:0:0:0:0:0:1'
+    answer:
+      status: 202
+      body: answer for my computer
+  - !condition
+    condition: @ip == "192.168.0.100"
+    answer:
+      status: 202
+      body: answer for my colleague
+```
+```
+$ curl -X GET -i "http://localhost:4567/simple-path"
+HTTP/1.1 202 Accepted
+...
+answer for my computer
 ```
