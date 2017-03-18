@@ -6,6 +6,8 @@
   * [Headers](#headers)
   * [Cookies](#cookies)
   * [Removing cookies](#removing-cookies)
+* [Conditions](#conditions)
+  * [@contentLength](#contentlength)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -156,3 +158,8 @@ Set-Cookie: newCookie1="";Version=1;Expires=Thu, 01-Jan-1970 00:00:00 GMT;Max-Ag
 Set-Cookie: anotherCookie="";Version=1;Expires=Thu, 01-Jan-1970 00:00:00 GMT;Max-Age=0
 . . .
 ```
+
+## Conditions
+FakeRest allow you bring a little smart behaviour in your routes. Route answer might depends on some different conditions that are located in request. A condition is just a string that may have one or combination of the many different stipulations. A condition is a groovy script which must return boolean type (true or false). If this script don't return boolean type, FakeRest will note that in log.log file and return another answer whose condition fits. Or, in other case, just will return default answer.
+
+### @contentLength
