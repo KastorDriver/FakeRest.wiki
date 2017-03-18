@@ -252,7 +252,7 @@ HTTP/1.1 202 Accepted
 . . .
 {"result": "this is our response"}
 ```
-Also you can use groovy possibilities in your condition. That's way this part of condition `@header(Accept).indexOf("text/xml") > 4` is legal. FakeRest will replace `@header(Accept)` with a string value and, as you know, strings in a groovy have `indexOf()` method.
+Also you can use groovy possibilities in your condition. That's why this part of condition `@header(Accept).indexOf("text/xml") > 4` is legal. FakeRest will replace `@header(Accept)` with a string value and, as you know, strings in a groovy have `indexOf()` method.
 ```
 $ curl -X GET -i --header "Accept: text/html, text/xml" "http://localhost:4567/simple-path"
 HTTP/1.1 202 Accepted
