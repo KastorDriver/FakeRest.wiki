@@ -261,6 +261,21 @@ HTTP/1.1 202 Accepted
 ### @cookie
 As well as @header you can use @cookie for getting value of certain cookie
 ```
+method: get
+url: /simple-path
+answer:
+  status: 200
+  body: >
+          Hello, user!
+conditions:
+  - !condition
+    condition: @cookie(Username) == "Jack"
+    answer:
+      status: 200
+      body: >
+              Hi, Jack!
+```
+```
 $ curl -X GET -i --cookie "Username=Jack" "http://localhost:4567/simple-path"
 HTTP/1.1 200 OK
 . . .
