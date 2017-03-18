@@ -10,6 +10,7 @@
   * [@contentLength](#contentlength)
   * [@ip](#ip)
   * [@header](#header)
+  * [@cookie](#cookie)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -255,4 +256,13 @@ $ curl -X GET -i --header "Accept: text/html, text/xml" "http://localhost:4567/s
 HTTP/1.1 202 Accepted
 . . .
 <result>this is our response</result>
+```
+
+### @cookie
+As well as @header you can use @cookie for getting value of certain cookie
+```
+$ curl -X GET -i --cookie "Username=Jack" "http://localhost:4567/simple-path"
+HTTP/1.1 200 OK
+. . .
+Hi, Jack!
 ```
