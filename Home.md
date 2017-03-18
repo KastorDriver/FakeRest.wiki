@@ -15,7 +15,7 @@
   * [@pathParam](#pathparam)
 
 ## Introduction
-FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
+FakeRest it is a program that allows you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
 
 FakeRest it is a simple java program latest version of which you can [download by this link](https://sourceforge.net/projects/fakerest/files/latest/download?source=navbar). Requirement for running it is you have to have Java 8 on your computer. It is very easy to start that, just type in your console `java -jar fakerest.jar`. But first of all you should describe a request that you want to fake.
 
@@ -81,7 +81,7 @@ You can fake not only get HTTP methods. Among the supported methods are:
 * options
 
 ## Route answer customization
-FakeRest allow you make more complexity responses than we saw above. Further we will see different possibilities for answer. All of them you can combine and use together.
+FakeRest allows you make more complexity responses than we saw above. Further we will see different possibilities for answer. All of them you can combine and use together.
 
 ### HTTP code
 By default all routes response 200 for HTTP code, but you can specify it.
@@ -165,7 +165,7 @@ Set-Cookie: anotherCookie="";Version=1;Expires=Thu, 01-Jan-1970 00:00:00 GMT;Max
 ```
 
 ## Conditions
-FakeRest allow you bring a little smart behaviour in your routes. Route answer might depends on some different conditions that are located in request. A condition is just a string that may have one or combination of the many different stipulations. A condition is a groovy script which must return boolean type (true or false). If this script don't return boolean type, FakeRest will note that in `log.log` file and return another answer whose condition fits. Or, in other case, just will return default answer. Please, note that each condition definition you have to headline like `!condition`.
+FakeRest allows you bring a little smart behaviour in your routes. Route answer might depends on some different conditions that are located in request. A condition is just a string that may have one or combination of the many different stipulations. A condition is a groovy script which must return boolean type (true or false). If this script don't return boolean type, FakeRest will note that in `log.log` file and return another answer whose condition fits. Or, in other case, just will return default answer. Please, note that each condition definition you have to headline like `!condition`.
 
 ### @contentLength
 One of the many conditions that can affect on the answer is request body content length.
@@ -285,7 +285,7 @@ Hi, Jack!
 ```
 
 ### @queryParam
-Of course FakeRest allow you process query params
+Of course FakeRest allows you process query params
 ```
 method: get
 url: /simple-path
