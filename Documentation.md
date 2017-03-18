@@ -12,6 +12,7 @@
   * [@header](#header)
   * [@cookie](#cookie)
   * [@queryParam](#queryparam)
+  * [@pathParam](#pathParam)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -306,3 +307,6 @@ HTTP/1.1 200 OK
 . . .
 Greetings, my lord
 ```
+
+### @pathParam
+The same way as processing query params you is able to process path params
