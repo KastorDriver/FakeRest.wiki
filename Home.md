@@ -9,6 +9,7 @@
 * [Conditions](#conditions)
   * [@contentLength](#contentlength)
   * [@ip](#ip)
+  * [@header](#header)
 
 ## Introduction
 FakeRest it is a program that allow you to make fake implementation of third party REST service, on which your application depends, for testing. If you need some special behavior or response from third party REST service you can just replace it with FakeRest.
@@ -218,4 +219,40 @@ $ curl -X GET -i "http://localhost:4567/simple-path"
 HTTP/1.1 202 Accepted
 ...
 answer for my computer
+```
+
+### @header
+Choose your answer based on request headers
+```
+method: get
+url: /simple-path
+answer:
+  status: 200
+  body: default answer
+conditions:
+  - !condition
+    condition: @header(Accept) == "application/json"
+    answer:
+      status: 202
+      body: >
+             {"result": "this is our response"}
+  - !condition
+    condition: @header(Accept).indexOf("text/xml") > 4
+    answer:
+      status: 202
+      body: >
+             <result>this is our response</result>
+```
+```
+$ curl -X GET -i --header "Accept: application/json" "http://localhost:4567/simple-path"
+HTTP/1.1 202 Accepted
+. . .
+{"result": "this is our response"}
+```
+Also you can use groovy possibilities in your condition. That's way this part of condition `@header(Accept).indexOf("text/xml") > 4` is legal. FakeRest will replace `@header(Accept)` with a string value and, as you know, strings in a groovy have `indexOf()` method.
+```
+$ curl -X GET -i --header "Accept: text/html, text/xml" "http://localhost:4567/simple-path"
+HTTP/1.1 202 Accepted
+. . .
+<result>this is our response</result>
 ```
