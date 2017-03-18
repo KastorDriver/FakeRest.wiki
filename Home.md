@@ -160,10 +160,36 @@ Set-Cookie: anotherCookie="";Version=1;Expires=Thu, 01-Jan-1970 00:00:00 GMT;Max
 ```
 
 ## Conditions
-FakeRest allow you bring a little smart behaviour in your routes. Route answer might depends on some different conditions that are located in request. A condition is just a string that may have one or combination of the many different stipulations. A condition is a groovy script which must return boolean type (true or false). If this script don't return boolean type, FakeRest will note that in log.log file and return another answer whose condition fits. Or, in other case, just will return default answer. Please, note that each condition definition you have to headline like `!condition`.
+FakeRest allow you bring a little smart behaviour in your routes. Route answer might depends on some different conditions that are located in request. A condition is just a string that may have one or combination of the many different stipulations. A condition is a groovy script which must return boolean type (true or false). If this script don't return boolean type, FakeRest will note that in `log.log` file and return another answer whose condition fits. Or, in other case, just will return default answer. Please, note that each condition definition you have to headline like `!condition`.
 
 ### @contentLength
 One of the many conditions that can affect on the answer is request body content length.
 ```
+method: post
+url: /simple-path
+answer:
+  status: 200
+  body: default answer
+conditions:
+  - !condition
+    condition: @contentLength > 10
+    answer:
+      status: 202
+      body: condition answer
+```
+Example when condition was not worked
+```
+$ curl -X POST -i "http://localhost:4567/simple-path" -d '123'
+HTTP/1.1 200 OK
+. . .
 
+default answer
+```
+Other example where we have fulfilled condition
+```
+$ curl -X POST -i "http://localhost:4567/simple-path" -d 'there are more than 10 bytes'
+HTTP/1.1 202 Accepted
+. . .
+
+condition answer
 ```
