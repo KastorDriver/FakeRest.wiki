@@ -147,7 +147,7 @@ Set-Cookie: anotherCookie=anotherValue
 ```
 
 ### Removing cookies
-As well as the addition of cookies is available also there is a possibility to their removal
+As well as the addition of cookies is available  a possibility to their removal
 ```
 method: get
 url: /simple-path
